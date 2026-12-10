@@ -24,6 +24,30 @@
           "value": "该恒等式用指数函数精确表示下标平移后的四分之一平方数列，涵盖奇偶两类正整数。"
         }
       },
+      "review": {
+        "boundary_cases": "Index one is included and has predecessor zero. Every positive even or odd index is in scope. Zero is excluded as an input.",
+        "correspondence": {
+          "conclusion": "For every positive integer, the exponential quotient and the shifted quarter-square expression have the same integer floor.",
+          "correspondence": "Substituting the preceding index in the OEIS quarter-square definition and switching the sides of the equality gives the frozen Lean statement.",
+          "definitions": "The quarter-square is the floor of the square divided by four. The quotient uses the real exponential and both floor operations return integers.",
+          "hypotheses": "The positive integer index is precisely the domain on which the preceding sequence index is nonnegative and the real quotient in the formula is defined.",
+          "reviewer": "site-review-HD-qy8yz906OSGDZuE68BExdAxg1WqMoQoU31AGoVrM",
+          "scope": "The target covers the whole positive-integer assertion, including index one and both parities. The Blueprint records the later formal proof.",
+          "source_statement": "OEIS A002620 labels Forberg’s July 24, 2013 formula empirical. It equates the preceding sequence term to the integer floor of an exponential quotient."
+        },
+        "dependencies": "The OEIS definition, offset and July formula determine the target. The frozen Lean file imports the real exponential and the integer floor.",
+        "domains": "The index is a natural number at least one. The exponent, denominator, division and shifted square use real arithmetic. The equality is in the integers.",
+        "evidence": {
+          "audit_sha256": "be0690af398840e985cac8303c67b6a8f3a21a69a30abef76461dc51435e3609",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a8d1739440abc79ce29fb24c08916b78f5cc0c19c4378c5ccaa830d515b4bd45"
+        },
+        "nonvacuity": "One satisfies the bound. At every admitted index the positive exponent makes the exponential denominator positive.",
+        "preparer": "site-publication-6c1cd0e186210b3a9872236ce999231bea7bed81",
+        "reviewer": "site-review-HD-qy8yz906OSGDZuE68BExdAxg1WqMoQoU31AGoVrM",
+        "source_sha256": "a1313eb778f3cc686439d5289254797af6dc8e0cefda5bd0d8b7fb55ab07b74b",
+        "target_digest": "b238d55b7f717f251fb7ff9be5cc2bd1f254207525fd51c8e00da210954b3d52"
+      },
       "source": {
         "authors": [
           "Richard R. Forberg"
@@ -34,7 +58,7 @@
         "revision": "6c1cd0e186210b3a9872236ce999231bea7bed81",
         "sha256": "a1313eb778f3cc686439d5289254797af6dc8e0cefda5bd0d8b7fb55ab07b74b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b238d55b7f717f251fb7ff9be5cc2bd1f254207525fd51c8e00da210954b3d52"
     }
   }
