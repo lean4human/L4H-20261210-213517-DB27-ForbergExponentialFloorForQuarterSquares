@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first positive input gives the zero index with value zero. The shift also retains both parities of indices.",
+      "clause": "quarter-square-definition",
+      "conclusion": "The right side is the integer floor of the real square of n minus one divided by four. This is precisely the preceding term of the sequence.",
+      "definitions": "The OEIS name gives the floor of the square divided by four as an equivalent definition. Lean substitutes the preceding index into that definition.",
+      "dependencies": "The substitution uses the OEIS definition and offset. The closed quarter-square expression needs no separate Lean sequence declaration.",
+      "hypotheses": "The sole bound, that the natural index is at least one, makes the real value of n minus one a nonnegative integer.",
+      "nonvacuity": "Every nonnegative sequence index is reached by choosing its successor as the positive natural input.",
+      "quantifiers": "The OEIS sequence is defined at every nonnegative integer index. For each positive natural n, its preceding index is in that domain.",
+      "scope_and_credit": "The quarter-square definition is documented in the OEIS heading. The July empirical formula using the sequence is attributed to Richard R. Forberg.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index one is admitted, zero is excluded, and the condition admits every larger natural number.",
+      "clause": "positive-index-and-real-arithmetic",
+      "conclusion": "The equality compares two integer floor values for every valid index, with all operations inside either floor performed in the reals.",
+      "definitions": "The casts put the index in the reals before subtraction and division. Lean uses the real exponential and both floors take integer values.",
+      "dependencies": "The frozen imports supply the real exponential and integer floor. The natural order is used for the index bound and the arithmetic uses real coercions.",
+      "hypotheses": "The zero offset and the preceding sequence term lead to the positive-index convention. The denominator is strictly positive on that domain.",
+      "nonvacuity": "One satisfies the bound. At every admitted index the real exponent is positive, so the real quotient in the source is defined.",
+      "quantifiers": "Lean binds each natural number and requires it to be at least one, which is exactly the positive-integer quantifier in both translations.",
+      "scope_and_credit": "These domain and type choices spell out the indexing and ordinary real arithmetic of Forberg’s empirical formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity includes index one, where the shifted term is zero, as well as every larger positive index of either parity.",
+      "clause": "exponential-floor-identity",
+      "conclusion": "The same two quantities are equated. The frozen formula places the floor of the exponential quotient on the left, reversing the order of the OEIS equality.",
+      "definitions": "The exponential argument is four divided by the real index, and the denominator subtracts one from the exponential. The other floor uses the shifted square.",
+      "dependencies": "The July formula, the quarter-square definition and the offset fix the statement. The Blueprint separately records the proof of this entire equality.",
+      "hypotheses": "The index is positive and all operations within the floors are real. The input can have either parity and is unbounded.",
+      "nonvacuity": "The exponent is positive at each admissible index and its exponential exceeds one, so the quotient is defined throughout the asserted range.",
+      "quantifiers": "The quantifier ranges over every positive integer, so the equation applies at even and odd indices of any size.",
+      "scope_and_credit": "Forberg is credited for the July 24, 2013 assertion. Trureturing’s Blueprint Theorem 1.1 records the later formal proof of the same assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a8d1739440abc79ce29fb24c08916b78f5cc0c19c4378c5ccaa830d515b4bd45",
+  "repository": "lean4human/L4H-20261210-213517-DB27-ForbergExponentialFloorForQuarterSquares",
+  "reviewer_operation": "site-review-HD-qy8yz906OSGDZuE68BExdAxg1WqMoQoU31AGoVrM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire July 24 empirical identity is represented. The OEIS name and zero offset determine the preceding sequence term for every positive integer. Substituting its quarter-square definition gives the frozen equality of integer floors with real arithmetic inside. Index one, both parities and arbitrarily large indices are included. The fixed Blueprint proves this same assertion.",
+  "source_digest": "a1313eb778f3cc686439d5289254797af6dc8e0cefda5bd0d8b7fb55ab07b74b",
+  "target_id": "proposition"
+}
