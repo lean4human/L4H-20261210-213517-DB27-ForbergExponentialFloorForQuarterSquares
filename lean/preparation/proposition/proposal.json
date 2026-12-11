@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $m\\ge 0$, let $a(m)=\\left\\lfloor m^2/4\\right\\rfloor$ be the term of OEIS A002620 at index $m$.",
+      "id": "quarter-square-definition",
+      "lean_fragment": "      ⌊(((n : ℝ) - 1)^2 / 4)⌋",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $n$ is a positive integer. The expressions inside the floors use real arithmetic, with $n$ regarded as a real number before subtraction or division. Both floors are integers.",
+      "id": "positive-index-and-real-arithmetic",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    (⌊(n : ℝ) / (Real.exp (4 / (n : ℝ)) - 1)⌋ : ℤ) =\n      ⌊(((n : ℝ) - 1)^2 / 4)⌋",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that Forberg’s empirical formula $a(n-1)=\\left\\lfloor n/(\\exp(4/n)-1)\\right\\rfloor$ holds for every positive integer $n$. Equivalently, prove the identity below for every such $n$.\n\n$$\n\\left\\lfloor\\frac{n}{\\exp(4/n)-1}\\right\\rfloor = \\left\\lfloor\\frac{(n-1)^2}{4}\\right\\rfloor.\n$$",
+      "id": "exponential-floor-identity",
+      "lean_fragment": "    (⌊(n : ℝ) / (Real.exp (4 / (n : ℝ)) - 1)⌋ : ℤ) =\n      ⌊(((n : ℝ) - 1)^2 / 4)⌋",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6c1cd0e186210b3a9872236ce999231bea7bed81",
+  "reading": {
+    "en": {
+      "contribution": "The target states the entire identity. It expands the preceding term by subtracting one from the index, squaring the result, dividing by four and rounding down. Both floors take integer values after real arithmetic.",
+      "credit": "Richard R. Forberg proposed the empirical formula in OEIS A002620 on July 24, 2013. Trureturing proved the full identity in Lean, as recorded in Theorem 1.1 of its Blueprint.",
+      "motivation": "Forberg observed that rounding a particular exponential quotient down gives the preceding term of the quarter-square sequence. The question is whether this exact agreement holds at every positive integer.",
+      "statement": "For each integer $m\\ge 0$, let $a(m)=\\left\\lfloor m^2/4\\right\\rfloor$ be the term of OEIS A002620 at index $m$. Prove that Forberg’s empirical formula $a(n-1)=\\left\\lfloor n/(\\exp(4/n)-1)\\right\\rfloor$ holds for every positive integer $n$. Equivalently, prove the identity below for every such $n$.\n\n$$\n\\left\\lfloor\\frac{n}{\\exp(4/n)-1}\\right\\rfloor = \\left\\lfloor\\frac{(n-1)^2}{4}\\right\\rfloor.\n$$",
+      "title": "Forberg’s exponential floor formula for the quarter-squares"
+    },
+    "zh": {
+      "contribution": "冻结目标陈述完整恒等式。将下标减一后平方，再除以四并向下取整，即得数列的前一项。两边均先在实数域运算，再向下取整为整数。",
+      "credit": "Richard R. Forberg 于 2013 年 7 月 24 日在 OEIS A002620 提出该经验公式。Trureturing 后来在 Lean 中证明了完整恒等式，见其 Blueprint 中的定理 1.1。",
+      "motivation": "Forberg 观察到，将一个指数商向下取整，可得到四分之一平方数列的前一项。问题是这一精确关系是否对每个正整数成立。",
+      "statement": "对每个非负整数 $m$，设 $a(m)=\\left\\lfloor m^2/4\\right\\rfloor$ 为 OEIS A002620 中下标为 $m$ 的项。证明 Forberg 提出的经验公式 $a(n-1)=\\left\\lfloor n/(\\exp(4/n)-1)\\right\\rfloor$ 对每个正整数 $n$ 成立。等价地，证明下列恒等式对每个这样的 $n$ 成立。\n\n$$\n\\left\\lfloor\\frac{n}{\\exp(4/n)-1}\\right\\rfloor = \\left\\lfloor\\frac{(n-1)^2}{4}\\right\\rfloor.\n$$",
+      "title": "Forberg 关于四分之一平方数列的指数取整公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-213517-DB27-ForbergExponentialFloorForQuarterSquares",
+  "review_scope": {
+    "boundary_cases": "Index one is included and has predecessor zero. Every positive even or odd index is in scope. Zero is excluded as an input.",
+    "correspondence": {
+      "conclusion": "For every positive integer, the exponential quotient and the shifted quarter-square expression have the same integer floor.",
+      "correspondence": "Substituting the preceding index in the OEIS quarter-square definition and switching the sides of the equality gives the frozen Lean statement.",
+      "definitions": "The quarter-square is the floor of the square divided by four. The quotient uses the real exponential and both floor operations return integers.",
+      "hypotheses": "The positive integer index is precisely the domain on which the preceding sequence index is nonnegative and the real quotient in the formula is defined.",
+      "reviewer": "site-review-HD-qy8yz906OSGDZuE68BExdAxg1WqMoQoU31AGoVrM",
+      "scope": "The target covers the whole positive-integer assertion, including index one and both parities. The Blueprint records the later formal proof.",
+      "source_statement": "OEIS A002620 labels Forberg’s July 24, 2013 formula empirical. It equates the preceding sequence term to the integer floor of an exponential quotient."
+    },
+    "dependencies": "The OEIS definition, offset and July formula determine the target. The frozen Lean file imports the real exponential and the integer floor.",
+    "domains": "The index is a natural number at least one. The exponent, denominator, division and shifted square use real arithmetic. The equality is in the integers.",
+    "nonvacuity": "One satisfies the bound. At every admitted index the positive exponent makes the exponential denominator positive.",
+    "preparer": "site-publication-6c1cd0e186210b3a9872236ce999231bea7bed81",
+    "reviewer": "site-review-HD-qy8yz906OSGDZuE68BExdAxg1WqMoQoU31AGoVrM",
+    "source_sha256": "a1313eb778f3cc686439d5289254797af6dc8e0cefda5bd0d8b7fb55ab07b74b",
+    "target_digest": "b238d55b7f717f251fb7ff9be5cc2bd1f254207525fd51c8e00da210954b3d52"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richard R. Forberg"
+    ],
+    "locator": "OEIS A002620, formula field (%F), Richard R. Forberg’s entry of July 24, 2013, labeled “Empirical”",
+    "path": "README.md",
+    "prior_credit": "Richard R. Forberg proposed the formula in OEIS A002620. Trureturing proved the identity in Lean.",
+    "revision": "6c1cd0e186210b3a9872236ce999231bea7bed81",
+    "sha256": "a1313eb778f3cc686439d5289254797af6dc8e0cefda5bd0d8b7fb55ab07b74b"
+  },
+  "source_digest": "a1313eb778f3cc686439d5289254797af6dc8e0cefda5bd0d8b7fb55ab07b74b",
+  "sources": {
+    "README.md": {
+      "sha256": "a1313eb778f3cc686439d5289254797af6dc8e0cefda5bd0d8b7fb55ab07b74b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Exponential\nimport Mathlib.Algebra.Order.Floor.Ring\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (⌊(n : ℝ) / (Real.exp (4 / (n : ℝ)) - 1)⌋ : ℤ) =\n      ⌊(((n : ℝ) - 1)^2 / 4)⌋\n",
+    "state": "preparing",
+    "target_digest": "b238d55b7f717f251fb7ff9be5cc2bd1f254207525fd51c8e00da210954b3d52"
+  },
+  "target_id": "proposition"
+}
